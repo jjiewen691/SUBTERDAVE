@@ -24,19 +24,21 @@
 
 ## 下載
 
-到 [Releases](../../releases/latest) 下載 `SUBTERDAVE_v8.apk`。
+到 [Releases](../../releases/latest) 下載 `SUBTERDAVE_v10.apk`。
 
 - 包名：`com.BasicallyGames.SUBTERCULL6`（與前幾版 SUBTERBALDI6 相同，可直接覆蓋升級）
 - 桌面名稱：`SUBTERDAVE`
 - 遊戲內標題與 Mod 選單標題同步改名為 `SUBTERDAVE`
 - 簽名：自建 key（CN=SubterBaldi），與原版 `SUBTERBALDIX` 的 key 不同，所以**不能**直接覆蓋原版安裝，需先卸載原版或與它共存
-- 大小：66 MB（bundle 25 MB，比原版更小）
+- 大小：73 MB（bundle 25 MB，`data.unity3d` 保持不壓縮存放）
 
 ## 已知問題
 
 冒險模式碰到出口後、通關流程跑到一半時按暫停，會讓怪物消失且門保持鎖住，恢復後走不出去。這是原版程式邏輯（IL2CPP，無編輯器環境無法改機器碼），不是貼圖層問題。暫時做法：到出口那刻別按暫停。
 
 ## 技術備註
+
+打包時 `assets/bin/Data/data.unity3d` 必須以 STORED（不壓縮）方式放進 APK，且不可對 LZ4 壓縮過的 bundle 做位元組級字串替換——兩者任一發生都會導致啟動時報 `Unable to initialize the Unity Engine`。改字串要在 UnityPy 內以物件層（`set_raw_data`）改寫後重新封裝。
 
 - 目標版本：`SUBTERBALDIX` v5（versionCode 1、targetSdk 35、arm64-v8a + armeabi-v7a）
 - 工具鏈：UnityPy 1.25.4、Pillow、apktool、zipalign、apksigner（build-tools 34.0.0）
